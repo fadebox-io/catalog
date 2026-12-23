@@ -1,11 +1,11 @@
 slug: wiremock
 name: WireMock
-version: 1.0.0
+version: 1.1.0
 description: HTTP mock server for stubbing third-party APIs — admin API and stubs via ingress.
 spec: |
   services:
     wiremock:
-      image: wiremock/wiremock:3.12.1
+      image: wiremock/wiremock:3.13.3
       labels:
         fadebox.ingress.port: "8080"
       healthcheck:

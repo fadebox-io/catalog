@@ -1,11 +1,11 @@
 slug: mysql
 name: MySQL
-version: 1.0.0
-description: Single-node MySQL 8.4 LTS with healthcheck and persistent storage — throwaway root/root, database `app` (mysql/mysql).
+version: 1.1.0
+description: Single-node MySQL 9.7 LTS with healthcheck and persistent storage — throwaway root/root, database `app` (mysql/mysql).
 spec: |
   services:
     mysql:
-      image: mysql:8.4
+      image: mysql:9.7
       environment:
         MYSQL_ROOT_PASSWORD: root
         MYSQL_DATABASE: app

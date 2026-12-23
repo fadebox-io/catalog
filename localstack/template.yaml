@@ -1,11 +1,11 @@
 slug: localstack
 name: LocalStack
-version: 1.0.0
-description: AWS API emulator (S3, SQS, SNS, DynamoDB, …) on port 4566 via ingress — compute services need the host Docker socket and are not available.
+version: 1.1.0
+description: AWS API emulator (S3, SQS, SNS, DynamoDB, …) on port 4566 via ingress — compute services need the host Docker socket and are not available. LocalStack's images from 2026.03 on need an account token to start, so this entry stays on 4.14.
 spec: |
   services:
     localstack:
-      image: localstack/localstack:4.3
+      image: localstack/localstack:4.14
       labels:
         fadebox.ingress.port: "4566"
       healthcheck:

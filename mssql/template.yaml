@@ -1,11 +1,11 @@
 slug: mssql
 name: SQL Server
-version: 1.0.0
-description: SQL Server 2022 Developer edition — importing accepts Microsoft's EULA; throwaway SA password `Passw0rd!` (the image enforces complexity rules).
+version: 1.1.0
+description: SQL Server 2025 Developer edition — importing accepts Microsoft's EULA; throwaway SA password `Passw0rd!` (the image enforces complexity rules).
 spec: |
   services:
     mssql:
-      image: mcr.microsoft.com/mssql/server:2022-latest
+      image: mcr.microsoft.com/mssql/server:2025-latest
       environment:
         ACCEPT_EULA: "Y"
         MSSQL_SA_PASSWORD: "Passw0rd!"
