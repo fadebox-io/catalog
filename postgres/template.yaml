@@ -1,7 +1,7 @@
 slug: postgres
 name: PostgreSQL
 version: 2.0.0
-description: Single-node PostgreSQL 19 with healthcheck and persistent storage — it does not start on a volume written by PostgreSQL 18, so dump with pg_dumpall before the update and restore after a reset.
+description: Single-node PostgreSQL 19 with healthcheck and persistent storage. It does not start on a volume written by PostgreSQL 18, so dump with `pg_dumpall` before the update, reset the instance and then restore.
 spec: |
   services:
     postgres:
