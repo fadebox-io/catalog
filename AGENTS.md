@@ -24,7 +24,8 @@ Two rules make the update hint work:
 - **An entry's `slug` never changes.** Imported templates record it as provenance; renaming
   orphans every copy.
 - **`version` is the only update signal.** A commit that changes `template.yaml` without bumping
-  `version` is invisible to installations that already imported the entry.
+  `version` is invisible to installations that already imported the entry. In this catalog the
+  major number goes up when the new image does not start on a volume the old one wrote.
 
 ## The template dialect
 

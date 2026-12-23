@@ -71,6 +71,8 @@ Two rules make the update hint work, and they apply to any catalog you write you
 - **An entry's `slug` never changes.** Templates imported from it record the slug; renaming it
   orphans every copy, which then stops reporting updates.
 - **`version` is the only update signal.** A new commit with an unchanged version is not an update.
+  In this catalog the major number goes up when the new image does not start on a volume the old
+  one wrote.
 
 Writing your own catalog is the same shape: copy this repository's layout, keep your own entries,
 and register it as a source. See the [Catalog sources
