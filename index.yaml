@@ -98,14 +98,14 @@ entries:
   - slug: keycloak-postgres
     name: Keycloak (PostgreSQL)
     version: 1.1.0
-    description: Keycloak 26 in dev mode (throwaway admin/admin) backed by PostgreSQL — pair with the PostgreSQL template, UI via ingress.
+    description: Keycloak 26 in dev mode (throwaway admin/admin) backed by PostgreSQL — pair with the PostgreSQL template, UI via ingress. Keycloak 26.8 supports PostgreSQL up to 18, so set the PostgreSQL service's image tag to `18-alpine` to stay on a supported version.
     tags: [ auth ]
     requires: [ postgres ]
     path: keycloak-postgres/template.yaml
   - slug: keycloak-mysql
     name: Keycloak (MySQL)
     version: 1.1.0
-    description: Keycloak 26 in dev mode (throwaway admin/admin) backed by MySQL — pair with the MySQL template, UI via ingress.
+    description: Keycloak 26 in dev mode (throwaway admin/admin) backed by MySQL — pair with the MySQL template, UI via ingress. Keycloak 26.8 supports MySQL up to 8.4, so set the MySQL service's image tag to `8.4` to stay on a supported version.
     tags: [ auth ]
     requires: [ mysql ]
     path: keycloak-mysql/template.yaml
