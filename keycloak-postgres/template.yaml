@@ -1,7 +1,7 @@
 slug: keycloak-postgres
 name: Keycloak (PostgreSQL)
 version: 1.1.0
-description: Keycloak 26 in dev mode (throwaway admin/admin) backed by PostgreSQL — pair with the PostgreSQL template, UI via ingress. Keycloak 26.8 supports PostgreSQL up to 18, so set the PostgreSQL service's image tag to `18-alpine` to stay on a supported version.
+description: Keycloak 26 in dev mode (throwaway admin/admin) backed by PostgreSQL — pair with the PostgreSQL template, UI via ingress. Keycloak 26.8 supports PostgreSQL up to 18, so set the PostgreSQL service's image tag to `18-alpine` before 19 first runs; 18 does not start on a volume 19 wrote.
 spec: |
   services:
     keycloak:
