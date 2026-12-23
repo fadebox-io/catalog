@@ -1,11 +1,11 @@
 slug: grafana
 name: Grafana
-version: 1.0.0
+version: 1.1.0
 description: Grafana 13 with a provisioned Prometheus data source — pair with the Prometheus template; throwaway admin/admin, UI via ingress.
 spec: |
   services:
     grafana:
-      image: grafana/grafana:13.2.1
+      image: grafana/grafana:13.4.1
       environment:
         GF_SECURITY_ADMIN_USER: admin
         GF_SECURITY_ADMIN_PASSWORD: admin

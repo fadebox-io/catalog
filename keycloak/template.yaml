@@ -1,11 +1,11 @@
 slug: keycloak
 name: Keycloak
-version: 1.0.0
+version: 1.1.0
 description: Keycloak 26 in dev mode (throwaway admin/admin), UI via ingress.
 spec: |
   services:
     keycloak:
-      image: quay.io/keycloak/keycloak:26.7
+      image: quay.io/keycloak/keycloak:26.8
       command: ["start-dev"]
       environment:
         KC_BOOTSTRAP_ADMIN_USERNAME: admin

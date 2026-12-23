@@ -1,11 +1,11 @@
 slug: mockoon
 name: Mockoon
-version: 1.0.0
+version: 1.1.0
 description: Mockoon CLI serving the injected OpenAPI document as a mock API on 3000 via ingress — replace api.yaml with your own spec.
 spec: |
   services:
     mockoon:
-      image: mockoon/cli:9.8.0
+      image: mockoon/cli:9.12.0
       command: ["--data", "/data/api.yaml", "--port", "3000"]
       labels:
         fadebox.ingress.port: "3000"

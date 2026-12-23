@@ -1,11 +1,11 @@
 slug: mongodb
 name: MongoDB
-version: 1.0.0
-description: Single-node MongoDB 8 with healthcheck and persistent storage — throwaway root user mongo/mongo.
+version: 1.1.0
+description: Single-node MongoDB 9 with healthcheck and persistent storage — throwaway root user mongo/mongo.
 spec: |
   services:
     mongodb:
-      image: mongo:8.0
+      image: mongo:9.0
       environment:
         MONGO_INITDB_ROOT_USERNAME: mongo
         MONGO_INITDB_ROOT_PASSWORD: mongo

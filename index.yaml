@@ -11,8 +11,8 @@ entries:
     path: postgres/template.yaml
   - slug: mysql
     name: MySQL
-    version: 1.0.0
-    description: Single-node MySQL 8.4 LTS with healthcheck and persistent storage — throwaway root/root, database `app` (mysql/mysql).
+    version: 1.1.0
+    description: Single-node MySQL 9.7 LTS with healthcheck and persistent storage — throwaway root/root, database `app` (mysql/mysql).
     tags: [ database ]
     path: mysql/template.yaml
   - slug: mariadb
@@ -23,14 +23,14 @@ entries:
     path: mariadb/template.yaml
   - slug: mssql
     name: SQL Server
-    version: 1.0.0
-    description: SQL Server 2022 Developer edition — importing accepts Microsoft's EULA; throwaway SA password `Passw0rd!` (the image enforces complexity rules).
+    version: 1.1.0
+    description: SQL Server 2025 Developer edition — importing accepts Microsoft's EULA; throwaway SA password `Passw0rd!` (the image enforces complexity rules).
     tags: [ database ]
     path: mssql/template.yaml
   - slug: mongodb
     name: MongoDB
-    version: 1.0.0
-    description: Single-node MongoDB 8 with healthcheck and persistent storage — throwaway root user mongo/mongo.
+    version: 1.1.0
+    description: Single-node MongoDB 9 with healthcheck and persistent storage — throwaway root user mongo/mongo.
     tags: [ database ]
     path: mongodb/template.yaml
   - slug: clickhouse
@@ -41,14 +41,14 @@ entries:
     path: clickhouse/template.yaml
   - slug: redis
     name: Redis
-    version: 1.0.0
-    description: Redis 7 with append-only persistence and healthcheck.
+    version: 1.1.0
+    description: Redis 8 with append-only persistence and healthcheck.
     tags: [ cache, database ]
     path: redis/template.yaml
   - slug: valkey
     name: Valkey
-    version: 1.0.0
-    description: Valkey 9 (the Redis fork) with append-only persistence and healthcheck — a drop-in Redis replacement on port 6379, no auth.
+    version: 1.1.0
+    description: Valkey 9 (the Redis fork) with append-only persistence and healthcheck — a drop-in replacement for Redis 7.2 on port 6379, no auth.
     tags: [ cache, database ]
     path: valkey/template.yaml
   - slug: memcached
@@ -66,14 +66,14 @@ entries:
     path: rabbitmq/template.yaml
   - slug: kafka
     name: Apache Kafka
-    version: 1.1.0
-    description: Apache Kafka 3.9 in single-node KRaft mode with persistent storage — add under the service name `kafka`, which its advertised listener hardcodes; services in the instance use kafka:9092. A laptop uses localhost:19092 through `fadebox connect` (fadebox 1.5 or later), and only one connected Kafka or Redpanda per laptop at a time, because the broker advertises localhost:19092; when that port is taken connect maps another one, and a client bootstrapping from it is sent back to the first broker. For native access add a listener advertising `{{service.kafka.address}}:29092` — the spec's comments say how; it is left out because that placeholder fails a deploy without native access.
+    version: 1.2.0
+    description: Apache Kafka 4.4 in single-node KRaft mode with persistent storage — add under the service name `kafka`, which its advertised listener hardcodes; services in the instance use kafka:9092. A laptop uses localhost:19092 through `fadebox connect` (fadebox 1.5 or later), and only one connected Kafka or Redpanda per laptop at a time, because the broker advertises localhost:19092; when that port is taken connect maps another one, and a client bootstrapping from it is sent back to the first broker. For native access add a listener advertising `{{service.kafka.address}}:29092` — the spec's comments say how; it is left out because that placeholder fails a deploy without native access.
     tags: [ messaging ]
     path: kafka/template.yaml
   - slug: nats
     name: NATS
-    version: 1.0.0
-    description: NATS 2.14 single node with JetStream persistence — clients on 4222, no auth; monitoring page via ingress.
+    version: 1.1.0
+    description: NATS 2.15 single node with JetStream persistence — clients on 4222, no auth; monitoring page via ingress.
     tags: [ messaging ]
     path: nats/template.yaml
   - slug: redpanda
@@ -91,20 +91,20 @@ entries:
   # Auth
   - slug: keycloak
     name: Keycloak
-    version: 1.0.0
+    version: 1.1.0
     description: Keycloak 26 in dev mode (throwaway admin/admin), UI via ingress.
     tags: [ auth ]
     path: keycloak/template.yaml
   - slug: keycloak-postgres
     name: Keycloak (PostgreSQL)
-    version: 1.0.0
+    version: 1.1.0
     description: Keycloak 26 in dev mode (throwaway admin/admin) backed by PostgreSQL — pair with the PostgreSQL template, UI via ingress.
     tags: [ auth ]
     requires: [ postgres ]
     path: keycloak-postgres/template.yaml
   - slug: keycloak-mysql
     name: Keycloak (MySQL)
-    version: 1.0.0
+    version: 1.1.0
     description: Keycloak 26 in dev mode (throwaway admin/admin) backed by MySQL — pair with the MySQL template, UI via ingress.
     tags: [ auth ]
     requires: [ mysql ]
@@ -112,26 +112,26 @@ entries:
   # Search & storage
   - slug: opensearch
     name: OpenSearch
-    version: 1.0.0
-    description: Single-node OpenSearch 2 with the security plugin disabled and a 512 MB heap — the host needs vm.max_map_count ≥ 262144.
+    version: 1.1.0
+    description: Single-node OpenSearch 3 with the security plugin disabled and a 512 MB heap — the host needs vm.max_map_count ≥ 262144.
     tags: [ search ]
     path: opensearch/template.yaml
   - slug: elasticsearch
     name: Elasticsearch
-    version: 1.0.0
-    description: Single-node Elasticsearch 8 with security disabled and a 512 MB heap — the host needs vm.max_map_count ≥ 262144.
+    version: 2.0.0
+    description: Single-node Elasticsearch 9 with security disabled and a 512 MB heap — the host needs vm.max_map_count ≥ 262144. It does not start on a volume written by Elasticsearch 8.17 until 8.19.27 has run on that volume once.
     tags: [ search ]
     path: elasticsearch/template.yaml
   - slug: rustfs
     name: RustFS
-    version: 1.0.0
-    description: S3-compatible object storage (RustFS 1.0, Apache-2.0) with persistent data (throwaway rustfsadmin/rustfsadmin), console UI via ingress, S3 API on port 9000 — replaces the MinIO entry, whose images are no longer published.
+    version: 1.1.0
+    description: S3-compatible object storage (RustFS 1.1, Apache-2.0) with persistent data (throwaway rustfsadmin/rustfsadmin), console UI via ingress, S3 API on port 9000 — replaces the MinIO entry, whose images are no longer published.
     tags: [ storage ]
     path: rustfs/template.yaml
   - slug: meilisearch
     name: Meilisearch
-    version: 1.0.0
-    description: Meilisearch 1.53 with persistent storage — throwaway master key `masterKey-throwaway-0123`; API and search preview on 7700 via ingress.
+    version: 2.0.0
+    description: Meilisearch 1.60 with persistent storage — throwaway master key `masterKey-throwaway-0123`; API and search preview on 7700 via ingress. It does not start on a volume written by Meilisearch 1.53 unless MEILI_UPGRADE_DB is set to true for that start; take a snapshot first.
     tags: [ search ]
     path: meilisearch/template.yaml
   # Cloud emulators
@@ -143,40 +143,40 @@ entries:
     path: localstack/template.yaml
   - slug: azurite
     name: Azurite
-    version: 1.0.0
+    version: 1.1.0
     description: Azure Storage emulator (blob 10000, queue 10001, table 10002) with the standard devstoreaccount1 account and persistent storage.
     tags: [ emulator, testing ]
     path: azurite/template.yaml
   # Observability
   - slug: prometheus
     name: Prometheus
-    version: 1.0.0
+    version: 1.1.0
     description: Prometheus 3 with persistent storage and the UI via ingress — scrapes itself out of the box; add your targets in the injected prometheus.yml.
     tags: [ observability ]
     path: prometheus/template.yaml
   - slug: grafana
     name: Grafana
-    version: 1.0.0
+    version: 1.1.0
     description: Grafana 13 with a provisioned Prometheus data source — pair with the Prometheus template; throwaway admin/admin, UI via ingress.
     tags: [ observability ]
     requires: [ prometheus ]
     path: grafana/template.yaml
   - slug: jaeger
     name: Jaeger
-    version: 1.0.0
+    version: 1.1.0
     description: Jaeger 2 all-in-one with in-memory storage — send traces over OTLP to 4317 (gRPC) or 4318 (HTTP); UI via ingress.
     tags: [ observability ]
     path: jaeger/template.yaml
   # Dev tools
   - slug: wiremock
     name: WireMock
-    version: 1.0.0
+    version: 1.1.0
     description: HTTP mock server for stubbing third-party APIs — admin API and stubs via ingress.
     tags: [ mock, testing ]
     path: wiremock/template.yaml
   - slug: mockoon
     name: Mockoon
-    version: 1.0.0
+    version: 1.1.0
     description: Mockoon CLI serving the injected OpenAPI document as a mock API on 3000 via ingress — replace api.yaml with your own spec.
     tags: [ mock, testing ]
     path: mockoon/template.yaml
@@ -195,19 +195,19 @@ entries:
     path: adminer/template.yaml
   - slug: mailpit
     name: Mailpit
-    version: 1.0.0
+    version: 1.1.0
     description: SMTP sink with a web inbox via ingress — for testing outgoing mail.
     tags: [ mail, testing ]
     path: mailpit/template.yaml
   - slug: smtp4dev
     name: smtp4dev
-    version: 1.0.0
+    version: 1.1.0
     description: SMTP sink with a web inbox via ingress, the .NET world's Mailpit — SMTP on 25, no auth.
     tags: [ mail, tools ]
     path: smtp4dev/template.yaml
   - slug: whoami
     name: Whoami (demo)
-    version: 1.0.0
+    version: 1.1.0
     description: Tiny HTTP echo service — handy for verifying ingress and routing.
     tags: [ demo ]
     path: whoami/template.yaml

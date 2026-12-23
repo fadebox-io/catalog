@@ -1,11 +1,11 @@
 slug: meilisearch
 name: Meilisearch
-version: 1.0.0
-description: Meilisearch 1.53 with persistent storage — throwaway master key `masterKey-throwaway-0123`; API and search preview on 7700 via ingress.
+version: 2.0.0
+description: Meilisearch 1.60 with persistent storage — throwaway master key `masterKey-throwaway-0123`; API and search preview on 7700 via ingress. It does not start on a volume written by Meilisearch 1.53 unless MEILI_UPGRADE_DB is set to true for that start; take a snapshot first.
 spec: |
   services:
     meilisearch:
-      image: getmeili/meilisearch:v1.53
+      image: getmeili/meilisearch:v1.60
       environment:
         MEILI_ENV: development
         MEILI_MASTER_KEY: masterKey-throwaway-0123
