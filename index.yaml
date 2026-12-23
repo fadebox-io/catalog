@@ -5,8 +5,8 @@ entries:
   # Databases
   - slug: postgres
     name: PostgreSQL
-    version: 1.0.0
-    description: Single-node PostgreSQL 18 with healthcheck and persistent storage.
+    version: 2.0.0
+    description: Single-node PostgreSQL 19 with healthcheck and persistent storage — it does not start on a volume written by PostgreSQL 18, so dump with pg_dumpall before the update and restore after a reset.
     tags: [ database ]
     path: postgres/template.yaml
   - slug: mysql

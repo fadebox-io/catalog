@@ -44,8 +44,8 @@ name: Fadebox Official
 entries:
   - slug: postgres            # stable: imported templates record it as provenance
     name: PostgreSQL
-    version: 1.0.0            # the update signal
-    description: Single-node PostgreSQL 18 with healthcheck and persistent storage.
+    version: 2.0.0            # the update signal
+    description: Single-node PostgreSQL 19 with healthcheck and persistent storage.
     tags: [ database ]
     requires: [ ]             # entries this one expects at their well-known service names
     path: postgres/template.yaml
@@ -57,12 +57,12 @@ entries:
 ```yaml
 slug: postgres
 name: PostgreSQL
-version: 1.0.0
-description: Single-node PostgreSQL 18 with healthcheck and persistent storage.
+version: 2.0.0
+description: Single-node PostgreSQL 19 with healthcheck and persistent storage.
 spec: |
   services:
     postgres:
-      image: postgres:18-alpine
+      image: postgres:19-alpine
       ...
 ```
 
