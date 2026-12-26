@@ -44,8 +44,8 @@ name: Fadebox Official
 entries:
   - slug: postgres            # stable: imported templates record it as provenance
     name: PostgreSQL
-    version: 1.0.0            # the update signal
-    description: Single-node PostgreSQL 18 with healthcheck and persistent storage.
+    version: 2.0.0            # the update signal
+    description: Single-node PostgreSQL 19 with healthcheck and persistent storage.
     tags: [ database ]
     requires: [ ]             # entries this one expects at their well-known service names
     path: postgres/template.yaml
@@ -57,12 +57,12 @@ entries:
 ```yaml
 slug: postgres
 name: PostgreSQL
-version: 1.0.0
-description: Single-node PostgreSQL 18 with healthcheck and persistent storage.
+version: 2.0.0
+description: Single-node PostgreSQL 19 with healthcheck and persistent storage.
 spec: |
   services:
     postgres:
-      image: postgres:18-alpine
+      image: postgres:19-alpine
       ...
 ```
 
@@ -71,6 +71,8 @@ Two rules make the update hint work, and they apply to any catalog you write you
 - **An entry's `slug` never changes.** Templates imported from it record the slug; renaming it
   orphans every copy, which then stops reporting updates.
 - **`version` is the only update signal.** A new commit with an unchanged version is not an update.
+  In this catalog the major number goes up when the new image does not start on a volume the old
+  one wrote.
 
 Writing your own catalog is the same shape: copy this repository's layout, keep your own entries,
 and register it as a source. See the [Catalog sources

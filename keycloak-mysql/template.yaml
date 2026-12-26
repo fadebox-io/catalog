@@ -1,11 +1,11 @@
 slug: keycloak-mysql
 name: Keycloak (MySQL)
-version: 1.0.0
-description: Keycloak 26 in dev mode (throwaway admin/admin) backed by MySQL — pair with the MySQL template, UI via ingress.
+version: 1.1.0
+description: Keycloak 26 in dev mode (throwaway admin/admin) backed by MySQL — pair with the MySQL template, UI via ingress. Keycloak 26.8 supports MySQL up to 8.4, so set the MySQL service's image tag to `8.4` before 9.7 first runs; 8.4 does not start on a volume 9.7 wrote.
 spec: |
   services:
     keycloak:
-      image: quay.io/keycloak/keycloak:26.7
+      image: quay.io/keycloak/keycloak:26.8
       command: ["start-dev"]
       environment:
         KC_BOOTSTRAP_ADMIN_USERNAME: admin

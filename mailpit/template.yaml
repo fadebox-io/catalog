@@ -1,11 +1,11 @@
 slug: mailpit
 name: Mailpit
-version: 1.0.0
+version: 1.1.0
 description: SMTP sink with a web inbox via ingress — for testing outgoing mail.
 spec: |
   services:
     mailpit:
-      image: axllent/mailpit:v1.21
+      image: axllent/mailpit:v1.35
       labels:
         fadebox.ingress.port: "8025"
       ports:

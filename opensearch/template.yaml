@@ -1,11 +1,11 @@
 slug: opensearch
 name: OpenSearch
-version: 1.0.0
-description: Single-node OpenSearch 2 with the security plugin disabled and a 512 MB heap — the host needs vm.max_map_count ≥ 262144.
+version: 1.1.0
+description: Single-node OpenSearch 3 with the security plugin disabled and a 512 MB heap — the host needs vm.max_map_count ≥ 262144.
 spec: |
   services:
     opensearch:
-      image: opensearchproject/opensearch:2.19.1
+      image: opensearchproject/opensearch:3.10.1
       environment:
         discovery.type: single-node
         bootstrap.memory_lock: "false"

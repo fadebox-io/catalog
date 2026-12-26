@@ -1,16 +1,19 @@
 slug: mariadb
 name: MariaDB
-version: 1.0.0
-description: Single-node MariaDB 11.8 LTS with healthcheck and persistent storage.
+version: 1.1.0
+description: Single-node MariaDB 12.3 LTS with healthcheck and persistent storage.
 spec: |
   services:
     mariadb:
-      image: mariadb:11.8
+      image: mariadb:12.3
       environment:
         MARIADB_ROOT_PASSWORD: mariadb
         MARIADB_USER: mariadb
         MARIADB_PASSWORD: mariadb
         MARIADB_DATABASE: mariadb
+        # A volume written by an older MariaDB needs mariadb-upgrade. Without it the server starts, but
+        # every stored procedure and function fails. The image runs it only when it is needed.
+        MARIADB_AUTO_UPGRADE: "1"
       volumes:
         - mariadb-data:/var/lib/mysql
       healthcheck:

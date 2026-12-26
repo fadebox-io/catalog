@@ -1,11 +1,11 @@
 slug: jaeger
 name: Jaeger
-version: 1.0.0
+version: 1.1.0
 description: Jaeger 2 all-in-one with in-memory storage — send traces over OTLP to 4317 (gRPC) or 4318 (HTTP); UI via ingress.
 spec: |
   services:
     jaeger:
-      image: jaegertracing/jaeger:2.20.0
+      image: jaegertracing/jaeger:2.23.0
       ports:
         - "4317"
         - "4318"

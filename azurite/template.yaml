@@ -1,11 +1,11 @@
 slug: azurite
 name: Azurite
-version: 1.0.0
+version: 1.1.0
 description: Azure Storage emulator (blob 10000, queue 10001, table 10002) with the standard devstoreaccount1 account and persistent storage.
 spec: |
   services:
     azurite:
-      image: mcr.microsoft.com/azure-storage/azurite:3.33.0
+      image: mcr.microsoft.com/azure-storage/azurite:3.38.0
       ports:
         - "10000"
         - "10001"
